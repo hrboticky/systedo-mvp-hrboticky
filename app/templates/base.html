@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{% block title %}{{ t('brand') }}{% endblock %}</title>
+  {% block meta %}{% endblock %}
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+  <header class="border-b border-slate-200 bg-white">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-4">
+      <a href="/dashboard?lang={{ lang }}" class="text-lg font-semibold text-slate-900">{{ t('brand') }}</a>
+      <nav class="flex items-center gap-1 text-sm">
+        {% set links = [('dashboard', '/dashboard', t('nav_dashboard')), ('article', '/clanek', t('nav_article')), ('analyst', '/analyst', t('nav_analyst'))] %}
+        {% for key, href, label in links %}
+        <a href="{{ href }}?lang={{ lang }}"
+           class="rounded-md px-3 py-2 font-medium transition {% if page == key %}bg-emerald-600 text-white{% else %}text-slate-600 hover:bg-slate-100{% endif %}">{{ label }}</a>
+        {% endfor %}
+        <a href="?lang={{ other_lang }}" class="ml-2 rounded-md border border-slate-300 px-3 py-2 font-medium text-slate-600 hover:bg-slate-100">{{ t('lang_switch') }}</a>
+      </nav>
+    </div>
+  </header>
+  <main class="mx-auto max-w-6xl px-4 py-8">
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="border-t border-slate-200 py-6 text-center text-xs text-slate-400">
+    {{ t('footer') }}
+  </footer>
+</body>
+</html>

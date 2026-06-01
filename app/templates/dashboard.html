@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block title %}{{ t('dashboard_title') }}{% endblock %}
+
+{% set kpi_label = {'visits': 'kpi_visits', 'cost': 'kpi_cost', 'conversions': 'kpi_conversions', 'conversion_value': 'kpi_conversion_value', 'pno': 'kpi_pno'} %}
+
+{% macro fmt(card) -%}
+{%- if card.key == 'pno' -%}{{ "%.1f"|format(card.current) }} %
+{%- elif card.key in ('cost', 'conversion_value') -%}{{ "{:,.0f}".format(card.current).replace(",", " ") }} {{ t('currency') }}
+{%- else -%}{{ "{:,.0f}".format(card.current).replace(",", " ") }}
+{%- endif -%}
+{%- endmacro %}
+
+{% block content %}
+<div class="mb-6 flex flex-wrap items-end justify-between gap-4">
+  <div>
+    <h1 class="text-2xl font-bold text-slate-900">{{ t('dashboard_title') }}</h1>
+    <p class="mt-1 text-sm text-slate-500">{{ t('dashboard_subtitle') }}</p>
+  </div>
+  <div class="flex items-center gap-2 text-sm">
+    <span class="text-slate-500">{{ t('period_label') }}:</span>
+    {% for p in allowed_periods %}
+    <a href="/dashboard?lang={{ lang }}&months={{ p }}"
+       class="rounded-md px-3 py-1.5 font-medium {% if months == p %}bg-slate-900 text-white{% else %}border border-slate-300 text-slate-600 hover:bg-slate-100{% endif %}">{{ t('period_' ~ p) }}</a>
+    {% endfor %}
+  </div>
+</div>
+
+<div class="grid grid-cols-2 gap-4 lg:grid-cols-5">
+  {% for card in kpis %}
+  <div class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+    <div class="text-xs font-medium uppercase tracking-wide text-slate-400">{{ t(kpi_label[card.key]) }}</div>
+    <div class="mt-2 text-xl font-bold text-slate-900">{{ fmt(card) }}</div>
+    <div class="mt-1 text-xs font-medium {% if card.improved %}text-emerald-600{% else %}text-rose-600{% endif %}">
+      {% if card.delta_pct >= 0 %}▲{% else %}▼{% endif %} {{ "%.1f"|format(card.delta_pct|abs) }} %
+      <span class="font-normal text-slate-400">{{ t('vs_previous') }}</span>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+<div class="mt-8 grid gap-6 lg:grid-cols-2">
+  <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+    <h2 class="mb-3 text-sm font-semibold text-slate-700">{{ t('chart_traffic') }}</h2>
+    <canvas id="trafficChart" height="200"></canvas>
+  </div>
+  <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+    <h2 class="mb-3 text-sm font-semibold text-slate-700">{{ t('chart_money') }}</h2>
+    <canvas id="moneyChart" height="200"></canvas>
+  </div>
+  <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm lg:col-span-2">
+    <h2 class="mb-3 text-sm font-semibold text-slate-700">{{ t('chart_pno') }}</h2>
+    <canvas id="pnoChart" height="120"></canvas>
+  </div>
+</div>
+
+<div class="mt-8 text-center">
+  <a href="/analyst?lang={{ lang }}&months={{ months }}"
+     class="inline-flex items-center rounded-lg bg-emerald-600 px-5 py-3 text-sm font-semibold text-white shadow-sm hover:bg-emerald-700">{{ t('to_analyst') }} →</a>
+</div>
+
+<script id="series-data" type="application/json">{{ series | tojson }}</script>
+<script>
+  const series = JSON.parse(document.getElementById("series-data").textContent);
+  const grid = { grid: { color: "#f1f5f9" } };
+  new Chart(document.getElementById("trafficChart"), {
+    type: "line",
+    data: { labels: series.labels, datasets: [{ label: "{{ t('kpi_visits') }}", data: series.visits, borderColor: "#0ea5e9", backgroundColor: "rgba(14,165,233,.12)", fill: true, tension: .3 }] },
+    options: { plugins: { legend: { display: false } }, scales: { y: grid, x: grid } }
+  });
+  new Chart(document.getElementById("moneyChart"), {
+    type: "bar",
+    data: { labels: series.labels, datasets: [
+      { label: "{{ t('kpi_cost') }}", data: series.cost, backgroundColor: "#f97316" },
+      { label: "{{ t('kpi_conversion_value') }}", data: series.conversion_value, backgroundColor: "#10b981" }
+    ] },
+    options: { scales: { y: grid, x: grid } }
+  });
+  new Chart(document.getElementById("pnoChart"), {
+    type: "line",
+    data: { labels: series.labels, datasets: [
+      { label: "PNO %", data: series.pno, borderColor: "#e11d48", backgroundColor: "rgba(225,29,72,.12)", fill: true, tension: .3 },
+      { label: "Target", data: series.target_pno, borderColor: "#94a3b8", borderDash: [6, 6], pointRadius: 0 }
+    ] },
+    options: { scales: { y: grid, x: grid } }
+  });
+</script>
+{% endblock %}

@@ -1,0 +1,86 @@
+[
+  {
+    "month": "2025-06",
+    "visits": 38200,
+    "cost": 74117,
+    "conversions": 726,
+    "conversion_value": 361548
+  },
+  {
+    "month": "2025-07",
+    "visits": 39600,
+    "cost": 79574,
+    "conversions": 713,
+    "conversion_value": 360065
+  },
+  {
+    "month": "2025-08",
+    "visits": 37100,
+    "cost": 90099,
+    "conversions": 631,
+    "conversion_value": 308559
+  },
+  {
+    "month": "2025-09",
+    "visits": 41800,
+    "cost": 114713,
+    "conversions": 836,
+    "conversion_value": 428032
+  },
+  {
+    "month": "2025-10",
+    "visits": 49500,
+    "cost": 131652,
+    "conversions": 1040,
+    "conversion_value": 569920
+  },
+  {
+    "month": "2025-11",
+    "visits": 61200,
+    "cost": 170616,
+    "conversions": 1408,
+    "conversion_value": 861696
+  },
+  {
+    "month": "2025-12",
+    "visits": 74800,
+    "cost": 209979,
+    "conversions": 1870,
+    "conversion_value": 1193060
+  },
+  {
+    "month": "2026-01",
+    "visits": 45300,
+    "cost": 100209,
+    "conversions": 815,
+    "conversion_value": 424615
+  },
+  {
+    "month": "2026-02",
+    "visits": 47900,
+    "cost": 105786,
+    "conversions": 958,
+    "conversion_value": 494328
+  },
+  {
+    "month": "2026-03",
+    "visits": 52600,
+    "cost": 116383,
+    "conversions": 1105,
+    "conversion_value": 579020
+  },
+  {
+    "month": "2026-04",
+    "visits": 55100,
+    "cost": 122093,
+    "conversions": 1212,
+    "conversion_value": 645996
+  },
+  {
+    "month": "2026-05",
+    "visits": 58700,
+    "cost": 140272,
+    "conversions": 1409,
+    "conversion_value": 770723
+  }
+]
